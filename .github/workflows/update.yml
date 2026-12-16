@@ -1,0 +1,53 @@
+name: Update EGRSB Direct Sales Catalog
+
+on:
+  schedule:
+    # Каждые 2 дня в 04:00 UTC (07:00 по Минску)
+    - cron: '0 4 */2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: egrsb-catalog-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Cache OCR model (~8 MB)
+        uses: actions/cache@v4
+        with:
+          path: ocr_model
+          key: eslav-ppocrv5-v1
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run incremental catalog updater
+        run: python update_direct_catalog.py
+
+      - name: Commit and push updated catalog
+        run: |
+          git config user.name "egrsb-updater-bot"
+          git config user.email "actions@github.com"
+          git add dist/ cache/docs_cache.json.gz
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            TS=$(date -u +"%Y-%m-%d %H:%M UTC")
+            git commit -m "chore: update direct sales catalog ($TS)"
+            git push
+          fi
