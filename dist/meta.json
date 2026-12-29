@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-27T13:56:25+03:00",
+  "generatedAt": "2026-12-29T14:58:17+03:00",
   "announcementsCount": 69,
-  "filesTotal": 57,
-  "filesParsedOk": 55,
-  "totalItems": 18349,
-  "sha256": "17ca2f56066f367585b9a3af570509cbc97f6f7da6dd9289ce74358fc5744d24",
-  "jsonSizeBytes": 1840344,
-  "gzSizeBytes": 399697,
-  "newDocsParsed": 0,
-  "cachedDocsReused": 57
+  "filesTotal": 55,
+  "filesParsedOk": 53,
+  "totalItems": 17591,
+  "sha256": "94433655f7770f998693a41043b7d9b77c7042779d8d4d016e1b619a68890523",
+  "jsonSizeBytes": 1761804,
+  "gzSizeBytes": 376385,
+  "newDocsParsed": 1,
+  "cachedDocsReused": 54
 }
