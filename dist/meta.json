@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31T14:54:16+03:00",
+  "generatedAt": "2027-01-01T15:07:04+03:00",
   "announcementsCount": 70,
   "filesTotal": 56,
   "filesParsedOk": 54,
   "totalItems": 17446,
-  "sha256": "cea7ed3a1387c33ff53dabe87c44950f832c503fcdb9d446629a13bd952f80e6",
+  "sha256": "b51f93f6706ca082e0e55b8e7dae144bac47806d656d1be5e89c057eaf30eeda",
   "jsonSizeBytes": 1760886,
-  "gzSizeBytes": 373961,
-  "newDocsParsed": 3,
-  "cachedDocsReused": 53
+  "gzSizeBytes": 373964,
+  "newDocsParsed": 0,
+  "cachedDocsReused": 56
 }
